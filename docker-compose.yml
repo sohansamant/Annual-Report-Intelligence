@@ -1,0 +1,238 @@
+# The whole application: Postgres, Qdrant, the backend API and the web UI.
+#
+# All state lives in **named volumes** rather than host bind mounts: bind mounts
+# on Windows are slow and hit UID/permission problems.
+#
+#   docker compose up -d --build              # everything; open http://localhost:8080
+#   docker compose up -d postgres qdrant      # only the databases, to run the app on the host
+#   docker compose down --remove-orphans      # keeps data
+#   docker compose down -v --remove-orphans   # wipes data
+#   docker compose --profile tracing up -d    # adds Langfuse tracing
+#
+# Model settings (LLM_*, EMBEDDING_*, RERANK_*) come from your .env. Anything the
+# containers need to reach each other is overridden below, so the same .env
+# works both on the host and in here.
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: arr-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-arr}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-arr_local_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-annual_reports}
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      # Creates the `langfuse` database alongside the application's own, so one
+      # Postgres serves both. Runs only on first initialisation of the volume.
+      - ./scripts/init-databases.sh:/docker-entrypoint-initdb.d/10-init-databases.sh:ro
+    healthcheck:
+      # Without -d the check passes before the application database exists.
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-arr} -d ${POSTGRES_DB:-annual_reports}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: arr-qdrant
+    restart: unless-stopped
+    ports:
+      - "${QDRANT_PORT:-6333}:6333"   # REST + dashboard at /dashboard
+      - "${QDRANT_GRPC_PORT:-6334}:6334"
+    volumes:
+      - qdrant-data:/qdrant/storage
+    environment:
+      QDRANT__SERVICE__ENABLE_STATIC_CONTENT: "true"
+      QDRANT__LOG_LEVEL: INFO
+    healthcheck:
+      test: ["CMD", "/qdrant/qdrant", "--version"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+  # --- Application --------------------------------------------------------
+
+  backend:
+    build:
+      context: ./backend
+    image: annual-report-rag-backend
+    container_name: arr-backend
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      ENVIRONMENT: docker
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-arr}:${POSTGRES_PASSWORD:-arr_local_dev}@postgres:5432/${POSTGRES_DB:-annual_reports}
+      QDRANT_URL: http://qdrant:6333
+      LANGFUSE_HOST: http://langfuse-web:3000
+      CORS_ORIGINS: '["http://localhost:${FRONTEND_PORT:-8080}"]'
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    volumes:
+      - app-data:/data
+      - model-cache:/cache
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+    image: annual-report-rag-frontend
+    container_name: arr-frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  # --- Observability ------------------------------------------------------
+  #
+  # Everything below is Langfuse and its dependencies. It is in the `tracing`
+  # profile, so `docker compose up -d` starts only Postgres and Qdrant, and
+  # `docker compose --profile tracing up -d` adds tracing.
+
+  langfuse-web:
+    image: langfuse/langfuse:3
+    container_name: arr-langfuse-web
+    profiles: ["tracing"]
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "${LANGFUSE_PORT:-3100}:3000"
+    environment: &langfuse-env
+      DATABASE_URL: postgresql://${POSTGRES_USER:-arr}:${POSTGRES_PASSWORD:-arr_local_dev}@postgres:5432/langfuse
+      CLICKHOUSE_URL: http://clickhouse:8123
+      CLICKHOUSE_MIGRATION_URL: clickhouse://clickhouse:9000
+      CLICKHOUSE_USER: default
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:-langfuse_local_dev}
+      CLICKHOUSE_CLUSTER_ENABLED: "false"
+      REDIS_CONNECTION_STRING: redis://redis:6379
+      LANGFUSE_S3_EVENT_UPLOAD_BUCKET: langfuse
+      LANGFUSE_S3_EVENT_UPLOAD_REGION: auto
+      LANGFUSE_S3_EVENT_UPLOAD_ACCESS_KEY_ID: ${MINIO_ROOT_USER:-minio}
+      LANGFUSE_S3_EVENT_UPLOAD_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:-minio_local_dev}
+      LANGFUSE_S3_EVENT_UPLOAD_ENDPOINT: http://minio:9000
+      LANGFUSE_S3_EVENT_UPLOAD_FORCE_PATH_STYLE: "true"
+      NEXTAUTH_URL: http://localhost:${LANGFUSE_PORT:-3100}
+      NEXTAUTH_SECRET: ${LANGFUSE_NEXTAUTH_SECRET:-local_dev_nextauth_secret_change_me}
+      SALT: ${LANGFUSE_SALT:-local_dev_salt_change_me}
+      ENCRYPTION_KEY: ${LANGFUSE_ENCRYPTION_KEY:-0000000000000000000000000000000000000000000000000000000000000000}
+      TELEMETRY_ENABLED: "false"
+      LANGFUSE_ENABLE_EXPERIMENTAL_FEATURES: "false"
+      LANGFUSE_INIT_ORG_ID: ${LANGFUSE_INIT_ORG_ID:-arr-local}
+      LANGFUSE_INIT_ORG_NAME: Annual Report RAG
+      LANGFUSE_INIT_PROJECT_ID: ${LANGFUSE_INIT_PROJECT_ID:-arr-local}
+      LANGFUSE_INIT_PROJECT_NAME: annual-report-rag
+      LANGFUSE_INIT_PROJECT_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-pk-lf-local-dev-0000000000000000}
+      LANGFUSE_INIT_PROJECT_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-sk-lf-local-dev-0000000000000000}
+      LANGFUSE_INIT_USER_EMAIL: ${LANGFUSE_INIT_USER_EMAIL:-local@example.com}
+      LANGFUSE_INIT_USER_NAME: Local
+      LANGFUSE_INIT_USER_PASSWORD: ${LANGFUSE_INIT_USER_PASSWORD:-local_dev_password}
+
+  langfuse-worker:
+    image: langfuse/langfuse-worker:3
+    container_name: arr-langfuse-worker
+    profiles: ["tracing"]
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment: *langfuse-env
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.3
+    container_name: arr-clickhouse
+    profiles: ["tracing"]
+    restart: unless-stopped
+    environment:
+      CLICKHOUSE_DB: default
+      CLICKHOUSE_USER: default
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:-langfuse_local_dev}
+    ports:
+      - "${CLICKHOUSE_HTTP_PORT:-8124}:8123"
+      - "${CLICKHOUSE_NATIVE_PORT:-9004}:9000"
+    volumes:
+      - clickhouse-data:/var/lib/clickhouse
+      - clickhouse-logs:/var/log/clickhouse-server
+    ulimits:
+      nofile: { soft: 262144, hard: 262144 }
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8123/ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
+
+  minio:
+    image: minio/minio:latest
+    container_name: arr-minio
+    profiles: ["tracing"]
+    restart: unless-stopped
+    entrypoint: sh
+    command: -c 'mkdir -p /data/langfuse && minio server /data --console-address ":9001"'
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minio}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minio_local_dev}
+    ports:
+      - "${MINIO_API_PORT:-9002}:9000"
+      - "${MINIO_CONSOLE_PORT:-9003}:9001"
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  redis:
+    image: redis:7-alpine
+    container_name: arr-redis
+    profiles: ["tracing"]
+    restart: unless-stopped
+    command: --save 60 1 --loglevel warning
+    ports:
+      - "${REDIS_PORT:-6381}:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres-data:
+  qdrant-data:
+  clickhouse-data:
+  clickhouse-logs:
+  minio-data:
+  redis-data:
+  app-data:
+  model-cache:

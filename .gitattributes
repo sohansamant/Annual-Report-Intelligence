@@ -1,0 +1,14 @@
+# Normalise line endings so shell entrypoints baked into Linux images are not
+# corrupted by CRLF when the repo is cloned on Windows.
+* text=auto eol=lf
+
+*.sh      text eol=lf
+*.py      text eol=lf
+*.ts      text eol=lf
+*.tsx     text eol=lf
+Dockerfile text eol=lf
+
+*.pdf  binary
+*.png  binary
+*.jpg  binary
+*.onnx binary

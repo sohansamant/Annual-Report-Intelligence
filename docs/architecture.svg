@@ -1,0 +1,320 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 1060" width="1520" height="1060" role="img" aria-label="Architecture of the Annual Report RAG app: upload pipeline, question-answering pipeline, storage, model servers and evaluation">
+<defs>
+  <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="4"/>
+    <feDisplacementMap in="SourceGraphic" scale="4.5"/>
+  </filter>
+  <filter id="rough2" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="11"/>
+    <feDisplacementMap in="SourceGraphic" scale="3"/>
+  </filter>
+  <marker id="head-ink" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+    <path d="M1,1 L10,6 L1,11" fill="none" stroke="#2b2d42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="head-pen" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+    <path d="M1,1 L10,6 L1,11" fill="none" stroke="#2f5aa8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+<rect width="1520" height="1060" fill="#fdfaf0"/>
+<line x1="0" y1="104" x2="1520" y2="104" stroke="#bcd3ea" stroke-width="1"/>
+<line x1="0" y1="136" x2="1520" y2="136" stroke="#bcd3ea" stroke-width="1"/>
+<line x1="0" y1="168" x2="1520" y2="168" stroke="#bcd3ea" stroke-width="1"/>
+<line x1="0" y1="200" x2="1520" y2="200" stroke="#bcd3ea" stroke-width="1"/>
+<line x1="0" y1="232" x2="1520" y2="232" stroke="#bcd3ea" stroke-width="1"/>
+<line x1="0" y1="264" x2="1520" y2="264" stroke="#bcd3ea" stroke-width="1"/>
+<line x1="0" y1="296" x2="1520" y2="296" stroke="#bcd3ea" stroke-width="1"/>
+<line x1="0" y1="328" x2="1520" y2="328" stroke="#bcd3ea" stroke-width="1"/>
+<line x1="0" y1="360" x2="1520" y2="360" stroke="#bcd3ea" stroke-width="1"/>
+<line x1="0" y1="392" x2="1520" y2="392" stroke="#bcd3ea" stroke-width="1"/>
+<line x1="0" y1="424" x2="1520" y2="424" stroke="#bcd3ea" stroke-width="1"/>
+<line x1="0" y1="456" x2="1520" y2="456" stroke="#bcd3ea" stroke-width="1"/>
+<line x1="0" y1="488" x2="1520" y2="488" stroke="#bcd3ea" stroke-width="1"/>
+<line x1="0" y1="520" x2="1520" y2="520" stroke="#bcd3ea" stroke-width="1"/>
+<line x1="0" y1="552" x2="1520" y2="552" stroke="#bcd3ea" stroke-width="1"/>
+<line x1="0" y1="584" x2="1520" y2="584" stroke="#bcd3ea" stroke-width="1"/>
+<line x1="0" y1="616" x2="1520" y2="616" stroke="#bcd3ea" stroke-width="1"/>
+<line x1="0" y1="648" x2="1520" y2="648" stroke="#bcd3ea" stroke-width="1"/>
+<line x1="0" y1="680" x2="1520" y2="680" stroke="#bcd3ea" stroke-width="1"/>
+<line x1="0" y1="712" x2="1520" y2="712" stroke="#bcd3ea" stroke-width="1"/>
+<line x1="0" y1="744" x2="1520" y2="744" stroke="#bcd3ea" stroke-width="1"/>
+<line x1="0" y1="776" x2="1520" y2="776" stroke="#bcd3ea" stroke-width="1"/>
+<line x1="0" y1="808" x2="1520" y2="808" stroke="#bcd3ea" stroke-width="1"/>
+<line x1="0" y1="840" x2="1520" y2="840" stroke="#bcd3ea" stroke-width="1"/>
+<line x1="0" y1="872" x2="1520" y2="872" stroke="#bcd3ea" stroke-width="1"/>
+<line x1="0" y1="904" x2="1520" y2="904" stroke="#bcd3ea" stroke-width="1"/>
+<line x1="0" y1="936" x2="1520" y2="936" stroke="#bcd3ea" stroke-width="1"/>
+<line x1="0" y1="968" x2="1520" y2="968" stroke="#bcd3ea" stroke-width="1"/>
+<line x1="0" y1="1000" x2="1520" y2="1000" stroke="#bcd3ea" stroke-width="1"/>
+<line x1="0" y1="1032" x2="1520" y2="1032" stroke="#bcd3ea" stroke-width="1"/>
+<line x1="86" y1="0" x2="86" y2="1060" stroke="#ef9a9a" stroke-width="2"/>
+<line x1="91" y1="0" x2="91" y2="1060" stroke="#ef9a9a" stroke-width="1"/>
+<circle cx="40" cy="180" r="15" fill="#e9e3d0" stroke="#d4ccb4" stroke-width="1.5"/>
+<circle cx="40" cy="530.0" r="15" fill="#e9e3d0" stroke="#d4ccb4" stroke-width="1.5"/>
+<circle cx="40" cy="880" r="15" fill="#e9e3d0" stroke="#d4ccb4" stroke-width="1.5"/>
+<text x="118" y="62" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="36" font-weight="bold" fill="#2b2d42" text-anchor="start">
+<tspan x="118" dy="0">Annual Report RAG — how it works</tspan>
+</text>
+<path d="M120,76 C 340,84 560,70 760,78" stroke="#d1495b" stroke-width="3" fill="none" stroke-linecap="round" filter="url(#rough2)"/>
+<text x="1490" y="60" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="16" font-weight="normal" fill="#555" text-anchor="end">
+<tspan x="1490" dy="0">ask a question about any annual report,</tspan>
+<tspan x="1490" dy="20.0">get answers with a page number behind every figure</tspan>
+</text>
+<rect x="300" y="108" width="1200" height="640" rx="24" fill="none" stroke="#2f5aa8" stroke-width="2" stroke-dasharray="10 8" filter="url(#rough2)"/>
+<text x="1488" y="742" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="17" font-weight="bold" fill="#2f5aa8" text-anchor="end">
+<tspan x="1488" dy="0">docker compose up  🐳</tspan>
+</text>
+<g stroke="#2b2d42" stroke-width="2.4" fill="none" stroke-linecap="round" filter="url(#rough2)">
+<circle cx="190" cy="205" r="20" fill="#fff3a3"/>
+<path d="M190,225 v58 M190,245 l-30,18 M190,245 l30,-14 M190,283 l-24,40 M190,283 l24,40"/>
+</g>
+<path d="M183,207 h0.1 M197,207 h0.1" stroke="#2b2d42" stroke-width="4" stroke-linecap="round"/>
+<path d="M182,214 q8,7 16,0" stroke="#2b2d42" stroke-width="2" fill="none"/>
+<text x="190" y="355" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="18" font-weight="bold" fill="#2b2d42" text-anchor="middle">
+<tspan x="190" dy="0">you</tspan>
+</text>
+<rect x="110" y="400" width="170" height="160" rx="10" fill="#ffffff" stroke="#2b2d42" stroke-width="2.2" filter="url(#rough)"/>
+<line x1="110" y1="426" x2="280" y2="426" stroke="#2b2d42" stroke-width="2" filter="url(#rough2)"/>
+<circle cx="126" cy="413" r="5" fill="#f28b82" stroke="#2b2d42" stroke-width="1"/>
+<circle cx="142" cy="413" r="5" fill="#fdd663" stroke="#2b2d42" stroke-width="1"/>
+<circle cx="158" cy="413" r="5" fill="#81c995" stroke="#2b2d42" stroke-width="1"/>
+<text x="195.0" y="456" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="20" font-weight="bold" fill="#2b2d42" text-anchor="middle">
+<tspan x="195.0" dy="0">Web UI</tspan>
+</text>
+<text x="195.0" y="480" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="14" font-weight="normal" fill="#444" text-anchor="middle">
+<tspan x="195.0" dy="0">React + Vite</tspan>
+<tspan x="195.0" dy="17.5">Chat · Documents ·</tspan>
+<tspan x="195.0" dy="17.5">Extracted Data</tspan>
+</text>
+<text x="195.0" y="550" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="13" font-weight="normal" fill="#2f5aa8" text-anchor="middle">
+<tspan x="195.0" dy="0">nginx :8080</tspan>
+</text>
+<path d="M190,375 C 194,385 188,380 190,394" fill="none" stroke="#2b2d42" stroke-width="2.2" stroke-linecap="round" marker-end="url(#head-ink)" filter="url(#rough2)"/>
+<rect x="330" y="150" width="120" height="520" rx="10" fill="#e7f0ff" filter="url(#rough)"/>
+<rect x="330" y="150" width="120" height="520" rx="10" fill="none" stroke="#2b2d42" stroke-width="2.2" filter="url(#rough)"/>
+<rect x="332" y="149" width="117" height="522" rx="12" fill="none" stroke="#2b2d42" stroke-width="1" opacity=".55" filter="url(#rough2)"/>
+<text x="390.0" y="390.16249999999997" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="21" font-weight="bold" fill="#2b2d42" text-anchor="middle">
+<tspan x="390.0" dy="0">FastAPI</tspan>
+</text>
+<text x="390.0" y="415.36249999999995" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="14.5" font-weight="normal" fill="#444" text-anchor="middle">
+<tspan x="390.0" dy="0">routes →</tspan>
+<tspan x="390.0" dy="18.125">services →</tspan>
+<tspan x="390.0" dy="18.125">repositories</tspan>
+</text>
+<g transform="rotate(-4 390.0 606.0)">
+<rect x="326" y="565" width="136" height="92" fill="#000" opacity=".08"/>
+<rect x="322" y="560" width="136" height="92" fill="#ffd6e0" filter="url(#rough2)"/>
+<rect x="362.0" y="551" width="56" height="18" fill="#f5efd9" opacity=".85" transform="rotate(-4 390.0 560)"/>
+<text x="390.0" y="590" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="13.5" font-weight="normal" fill="#2b2d42" text-anchor="middle">
+<tspan x="390.0" dy="0">🛡 size guard</tspan>
+<tspan x="390.0" dy="16.875">1 TB upload?</tspan>
+<tspan x="390.0" dy="16.875">refused before</tspan>
+<tspan x="390.0" dy="16.875">a byte is read</tspan>
+</text>
+</g>
+<path d="M280,460 C 300,440 300,270 326,260" fill="none" stroke="#2b2d42" stroke-width="2.2" stroke-linecap="round" marker-end="url(#head-ink)" filter="url(#rough2)"/>
+<text x="262" y="372" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="14" font-weight="normal" fill="#2b2d42" text-anchor="middle">
+<tspan x="262" dy="0">upload PDF</tspan>
+</text>
+<path d="M280,510 L326,510" fill="none" stroke="#2b2d42" stroke-width="2.2" stroke-linecap="round" marker-end="url(#head-ink)" filter="url(#rough2)"/>
+<text x="305" y="500" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="14" font-weight="normal" fill="#2b2d42" text-anchor="middle">
+<tspan x="305" dy="0">ask</tspan>
+</text>
+<text x="485" y="140" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="21" font-weight="bold" fill="#d1495b" text-anchor="start">
+<tspan x="485" dy="0">① ingest a report</tspan>
+</text>
+<text x="485" y="430" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="21" font-weight="bold" fill="#d1495b" text-anchor="start">
+<tspan x="485" dy="0">② ask a question</tspan>
+</text>
+<rect x="480" y="160" width="185" height="104" rx="10" fill="#fff6c9" filter="url(#rough)"/>
+<rect x="480" y="160" width="185" height="104" rx="10" fill="none" stroke="#2b2d42" stroke-width="2.2" filter="url(#rough)"/>
+<rect x="482" y="159" width="182" height="106" rx="12" fill="none" stroke="#2b2d42" stroke-width="1" opacity=".55" filter="url(#rough2)"/>
+<text x="572.5" y="191.4625" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="19" font-weight="bold" fill="#2b2d42" text-anchor="middle">
+<tspan x="572.5" dy="0">Stream to disk</tspan>
+</text>
+<text x="572.5" y="214.26250000000002" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="14.5" font-weight="normal" fill="#444" text-anchor="middle">
+<tspan x="572.5" dy="0">1 MB chunks</tspan>
+<tspan x="572.5" dy="18.125">SHA-256 on the fly</tspan>
+<tspan x="572.5" dy="18.125">dedupe by hash</tspan>
+</text>
+<rect x="705" y="160" width="150" height="104" rx="10" fill="#e8f7e4" filter="url(#rough)"/>
+<rect x="705" y="160" width="150" height="104" rx="10" fill="none" stroke="#2b2d42" stroke-width="2.2" filter="url(#rough)"/>
+<rect x="707" y="159" width="147" height="106" rx="12" fill="none" stroke="#2b2d42" stroke-width="1" opacity=".55" filter="url(#rough2)"/>
+<text x="780.0" y="200.525" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="19" font-weight="bold" fill="#2b2d42" text-anchor="middle">
+<tspan x="780.0" dy="0">Docling</tspan>
+</text>
+<text x="780.0" y="223.32500000000002" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="14.5" font-weight="normal" fill="#444" text-anchor="middle">
+<tspan x="780.0" dy="0">parse layout</tspan>
+<tspan x="780.0" dy="18.125">+ tables</tspan>
+</text>
+<rect x="895" y="160" width="175" height="104" rx="10" fill="#e8f7e4" filter="url(#rough)"/>
+<rect x="895" y="160" width="175" height="104" rx="10" fill="none" stroke="#2b2d42" stroke-width="2.2" filter="url(#rough)"/>
+<rect x="897" y="159" width="172" height="106" rx="12" fill="none" stroke="#2b2d42" stroke-width="1" opacity=".55" filter="url(#rough2)"/>
+<text x="982.5" y="200.525" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="19" font-weight="bold" fill="#2b2d42" text-anchor="middle">
+<tspan x="982.5" dy="0">Chunker</tspan>
+</text>
+<text x="982.5" y="223.32500000000002" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="14.5" font-weight="normal" fill="#444" text-anchor="middle">
+<tspan x="982.5" dy="0">tables kept whole</tspan>
+<tspan x="982.5" dy="18.125">section headings</tspan>
+</text>
+<rect x="1110" y="160" width="150" height="104" rx="10" fill="#e8f7e4" filter="url(#rough)"/>
+<rect x="1110" y="160" width="150" height="104" rx="10" fill="none" stroke="#2b2d42" stroke-width="2.2" filter="url(#rough)"/>
+<rect x="1112" y="159" width="147" height="106" rx="12" fill="none" stroke="#2b2d42" stroke-width="1" opacity=".55" filter="url(#rough2)"/>
+<text x="1185.0" y="209.5875" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="19" font-weight="bold" fill="#2b2d42" text-anchor="middle">
+<tspan x="1185.0" dy="0">Embed</tspan>
+</text>
+<text x="1185.0" y="232.38750000000002" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="14.5" font-weight="normal" fill="#444" text-anchor="middle">
+<tspan x="1185.0" dy="0">batch → vectors</tspan>
+</text>
+<rect x="1300" y="160" width="185" height="104" rx="10" fill="#fde4d0" filter="url(#rough)"/>
+<rect x="1300" y="160" width="185" height="104" rx="10" fill="none" stroke="#2b2d42" stroke-width="2.2" filter="url(#rough)"/>
+<rect x="1302" y="159" width="182" height="106" rx="12" fill="none" stroke="#2b2d42" stroke-width="1" opacity=".55" filter="url(#rough2)"/>
+<text x="1392.5" y="191.4625" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="19" font-weight="bold" fill="#2b2d42" text-anchor="middle">
+<tspan x="1392.5" dy="0">LLM extraction</tspan>
+</text>
+<text x="1392.5" y="214.26250000000002" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="14.5" font-weight="normal" fill="#444" text-anchor="middle">
+<tspan x="1392.5" dy="0">FTEs + climate targets,</tspan>
+<tspan x="1392.5" dy="18.125">quote must match PDF</tspan>
+<tspan x="1392.5" dy="18.125">→ saved to Postgres</tspan>
+</text>
+<path d="M452,210 L474,210" fill="none" stroke="#2b2d42" stroke-width="2.2" stroke-linecap="round" marker-end="url(#head-ink)" filter="url(#rough2)"/>
+<path d="M669,212.0 L699,212.0" fill="none" stroke="#2b2d42" stroke-width="2.2" stroke-linecap="round" marker-end="url(#head-ink)" filter="url(#rough2)"/>
+<path d="M859,212.0 L889,212.0" fill="none" stroke="#2b2d42" stroke-width="2.2" stroke-linecap="round" marker-end="url(#head-ink)" filter="url(#rough2)"/>
+<path d="M1074,212.0 L1104,212.0" fill="none" stroke="#2b2d42" stroke-width="2.2" stroke-linecap="round" marker-end="url(#head-ink)" filter="url(#rough2)"/>
+<path d="M1264,212.0 L1294,212.0" fill="none" stroke="#2b2d42" stroke-width="2.2" stroke-linecap="round" marker-end="url(#head-ink)" filter="url(#rough2)"/>
+<rect x="480" y="450" width="185" height="112" rx="10" fill="#e7f0ff" filter="url(#rough)"/>
+<rect x="480" y="450" width="185" height="112" rx="10" fill="none" stroke="#2b2d42" stroke-width="2.2" filter="url(#rough)"/>
+<rect x="482" y="449" width="182" height="114" rx="12" fill="none" stroke="#2b2d42" stroke-width="1" opacity=".55" filter="url(#rough2)"/>
+<text x="572.5" y="494.175" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="18" font-weight="bold" fill="#2b2d42" text-anchor="middle">
+<tspan x="572.5" dy="0">Planner</tspan>
+</text>
+<text x="572.5" y="515.775" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="14.5" font-weight="normal" fill="#444" text-anchor="middle">
+<tspan x="572.5" dy="0">which company?</tspan>
+<tspan x="572.5" dy="18.125">which year?</tspan>
+</text>
+<rect x="690" y="450" width="175" height="112" rx="10" fill="#e7f0ff" filter="url(#rough)"/>
+<rect x="690" y="450" width="175" height="112" rx="10" fill="none" stroke="#2b2d42" stroke-width="2.2" filter="url(#rough)"/>
+<rect x="692" y="449" width="172" height="114" rx="12" fill="none" stroke="#2b2d42" stroke-width="1" opacity=".55" filter="url(#rough2)"/>
+<text x="777.5" y="494.175" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="18" font-weight="bold" fill="#2b2d42" text-anchor="middle">
+<tspan x="777.5" dy="0">Retriever</tspan>
+</text>
+<text x="777.5" y="515.775" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="14.5" font-weight="normal" fill="#444" text-anchor="middle">
+<tspan x="777.5" dy="0">vector search</tspan>
+<tspan x="777.5" dy="18.125">+ scope filters</tspan>
+</text>
+<rect x="890" y="450" width="175" height="112" rx="10" fill="#e7f0ff" filter="url(#rough)"/>
+<rect x="890" y="450" width="175" height="112" rx="10" fill="none" stroke="#2b2d42" stroke-width="2.2" filter="url(#rough)"/>
+<rect x="892" y="449" width="172" height="114" rx="12" fill="none" stroke="#2b2d42" stroke-width="1" opacity=".55" filter="url(#rough2)"/>
+<text x="977.5" y="494.175" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="18" font-weight="bold" fill="#2b2d42" text-anchor="middle">
+<tspan x="977.5" dy="0">Reranker</tspan>
+</text>
+<text x="977.5" y="515.775" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="14.5" font-weight="normal" fill="#444" text-anchor="middle">
+<tspan x="977.5" dy="0">cross-encoder</tspan>
+<tspan x="977.5" dy="18.125">keeps the best 8</tspan>
+</text>
+<rect x="1090" y="450" width="185" height="112" rx="10" fill="#e7f0ff" filter="url(#rough)"/>
+<rect x="1090" y="450" width="185" height="112" rx="10" fill="none" stroke="#2b2d42" stroke-width="2.2" filter="url(#rough)"/>
+<rect x="1092" y="449" width="182" height="114" rx="12" fill="none" stroke="#2b2d42" stroke-width="1" opacity=".55" filter="url(#rough2)"/>
+<text x="1182.5" y="485.1125" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="18" font-weight="bold" fill="#2b2d42" text-anchor="middle">
+<tspan x="1182.5" dy="0">Generator</tspan>
+</text>
+<text x="1182.5" y="506.71250000000003" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="14.5" font-weight="normal" fill="#444" text-anchor="middle">
+<tspan x="1182.5" dy="0">LLM answers only</tspan>
+<tspan x="1182.5" dy="18.125">from passages,</tspan>
+<tspan x="1182.5" dy="18.125">cites [^c1] [^c2]</tspan>
+</text>
+<rect x="1300" y="450" width="185" height="112" rx="10" fill="#d9f5d3" filter="url(#rough)"/>
+<rect x="1300" y="450" width="185" height="112" rx="10" fill="none" stroke="#2b2d42" stroke-width="2.2" filter="url(#rough)"/>
+<rect x="1302" y="449" width="182" height="114" rx="12" fill="none" stroke="#2b2d42" stroke-width="1" opacity=".55" filter="url(#rough2)"/>
+<text x="1392.5" y="485.1125" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="18" font-weight="bold" fill="#2b2d42" text-anchor="middle">
+<tspan x="1392.5" dy="0">Number verifier ✓</tspan>
+</text>
+<text x="1392.5" y="506.71250000000003" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="14.5" font-weight="normal" fill="#444" text-anchor="middle">
+<tspan x="1392.5" dy="0">every figure vs</tspan>
+<tspan x="1392.5" dy="18.125">the passage it cites</tspan>
+<tspan x="1392.5" dy="18.125">EN + NL formats</tspan>
+</text>
+<path d="M452,506 L474,506" fill="none" stroke="#2b2d42" stroke-width="2.2" stroke-linecap="round" marker-end="url(#head-ink)" filter="url(#rough2)"/>
+<path d="M669,506.0 L684,506.0" fill="none" stroke="#2b2d42" stroke-width="2.2" stroke-linecap="round" marker-end="url(#head-ink)" filter="url(#rough2)"/>
+<path d="M869,506.0 L884,506.0" fill="none" stroke="#2b2d42" stroke-width="2.2" stroke-linecap="round" marker-end="url(#head-ink)" filter="url(#rough2)"/>
+<path d="M1069,506.0 L1084,506.0" fill="none" stroke="#2b2d42" stroke-width="2.2" stroke-linecap="round" marker-end="url(#head-ink)" filter="url(#rough2)"/>
+<path d="M1279,506.0 L1294,506.0" fill="none" stroke="#2b2d42" stroke-width="2.2" stroke-linecap="round" marker-end="url(#head-ink)" filter="url(#rough2)"/>
+<path d="M1392,568 C 1380,700 900,690 600,676 C 420,668 300,640 225.0,568" fill="none" stroke="#2f5aa8" stroke-width="2.6" stroke-linecap="round" marker-end="url(#head-pen)" filter="url(#rough2)"/>
+<text x="905" y="668" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="16" font-weight="normal" fill="#2f5aa8" text-anchor="middle">
+<tspan x="905" dy="0">SSE stream back to the UI:  tokens → citations → unverified figures</tspan>
+</text>
+<g transform="rotate(3 1396.0 354.0)">
+<rect x="1300" y="311" width="200" height="96" fill="#000" opacity=".08"/>
+<rect x="1296" y="306" width="200" height="96" fill="#fff3a3" filter="url(#rough2)"/>
+<rect x="1368.0" y="297" width="56" height="18" fill="#f5efd9" opacity=".85" transform="rotate(-4 1396.0 306)"/>
+<text x="1396.0" y="336" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="14" font-weight="normal" fill="#2b2d42" text-anchor="middle">
+<tspan x="1396.0" dy="0">a figure the source</tspan>
+<tspan x="1396.0" dy="17.5">doesn't print?</tspan>
+<tspan x="1396.0" dy="17.5">flagged in amber ⚠</tspan>
+</text>
+</g>
+<path d="M500,804 v122 a105.0,14 0 0 0 210,0 v-122" fill="#f3ecff" stroke="#2b2d42" stroke-width="2.2" filter="url(#rough)"/>
+<ellipse cx="605.0" cy="804" rx="105.0" ry="14" fill="#f3ecff" stroke="#2b2d42" stroke-width="2.2" filter="url(#rough)"/>
+<text x="605.0" y="875.0" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="19" font-weight="bold" fill="#2b2d42" text-anchor="middle">
+<tspan x="605.0" dy="0">Postgres</tspan>
+</text>
+<text x="605.0" y="897.0" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="14" font-weight="normal" fill="#444" text-anchor="middle">
+<tspan x="605.0" dy="0">docs · chunks · chats</tspan>
+<tspan x="605.0" dy="17.5">extracted datapoints</tspan>
+</text>
+<path d="M760,804 v122 a85.0,14 0 0 0 170,0 v-122" fill="#f3ecff" stroke="#2b2d42" stroke-width="2.2" filter="url(#rough)"/>
+<ellipse cx="845.0" cy="804" rx="85.0" ry="14" fill="#f3ecff" stroke="#2b2d42" stroke-width="2.2" filter="url(#rough)"/>
+<text x="845.0" y="875.0" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="19" font-weight="bold" fill="#2b2d42" text-anchor="middle">
+<tspan x="845.0" dy="0">Qdrant</tspan>
+</text>
+<text x="845.0" y="897.0" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="14" font-weight="normal" fill="#444" text-anchor="middle">
+<tspan x="845.0" dy="0">vectors +</tspan>
+<tspan x="845.0" dy="17.5">payload filters</tspan>
+</text>
+<path d="M972,268 C 972,380 877,360 877,436 L877,600 C 877,700 700,730 660,784" fill="none" stroke="#2b2d42" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#head-ink)" filter="url(#rough2)"/>
+<path d="M1185,268 C 1185,380 1077,360 1077,436 L1077,600 C 1077,700 920,740 900,786" fill="none" stroke="#2b2d42" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#head-ink)" filter="url(#rough2)"/>
+<path d="M777,566 C 790,640 830,700 845,780" fill="none" stroke="#2b2d42" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#head-ink)" filter="url(#rough2)"/>
+<text x="800" y="640" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="13" font-weight="normal" fill="#555" text-anchor="middle">
+<tspan x="800" dy="0">search</tspan>
+</text>
+<text x="925" y="320" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="13" font-weight="normal" fill="#555" text-anchor="start">
+<tspan x="925" dy="0">chunks</tspan>
+</text>
+<text x="1135" y="320" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="13" font-weight="normal" fill="#555" text-anchor="start">
+<tspan x="1135" dy="0">vectors</tspan>
+</text>
+<path d="M975,900 C 915,900 915,830 980,830 C 985,775 1075,765 1105,800 C 1135,755 1225,770 1230,825 C 1300,825 1300,900 1235,900 Z" fill="#eef6ff" stroke="#2b2d42" stroke-width="2.2" filter="url(#rough)"/>
+<text x="1105" y="838" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="20" font-weight="bold" fill="#2b2d42" text-anchor="middle">
+<tspan x="1105" dy="0">Model servers</tspan>
+</text>
+<text x="1105" y="862" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="14" font-weight="normal" fill="#444" text-anchor="middle">
+<tspan x="1105" dy="0">LLM · embeddings · reranker</tspan>
+<tspan x="1105" dy="17.5">OpenAI / Azure / own vLLM box</tspan>
+</text>
+<path d="M1182,566 C 1190,700 1140,740 1120,786" fill="none" stroke="#2f5aa8" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#head-pen)" filter="url(#rough2)"/>
+<g transform="rotate(-3 1395.0 875.0)">
+<rect x="1304" y="805" width="190" height="150" fill="#000" opacity=".08"/>
+<rect x="1300" y="800" width="190" height="150" fill="#d7f2ff" filter="url(#rough2)"/>
+<rect x="1367.0" y="791" width="56" height="18" fill="#f5efd9" opacity=".85" transform="rotate(-4 1395.0 800)"/>
+<text x="1395.0" y="830" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="14.5" font-weight="normal" fill="#2b2d42" text-anchor="middle">
+<tspan x="1395.0" dy="0">📊 offline eval</tspan>
+<tspan x="1395.0" dy="18.125">RAGAS judge +</tspan>
+<tspan x="1395.0" dy="18.125">14 golden questions</tspan>
+<tspan x="1395.0" dy="18.125">checked by hand</tspan>
+<tspan x="1395.0" dy="18.125">against the PDFs</tspan>
+</text>
+</g>
+<g transform="rotate(2 205.0 860.0)">
+<rect x="114" y="805" width="190" height="120" fill="#000" opacity=".08"/>
+<rect x="110" y="800" width="190" height="120" fill="#e9e0ff" filter="url(#rough2)"/>
+<rect x="177.0" y="791" width="56" height="18" fill="#f5efd9" opacity=".85" transform="rotate(-4 205.0 800)"/>
+<text x="205.0" y="830" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="14.5" font-weight="normal" fill="#2b2d42" text-anchor="middle">
+<tspan x="205.0" dy="0">🔍 Langfuse</tspan>
+<tspan x="205.0" dy="18.125">traces every step</tspan>
+<tspan x="205.0" dy="18.125">(optional profile)</tspan>
+</text>
+</g>
+<path d="M790,34 l6,14 l15,1 l-12,9 l4,15 l-13,-8 l-13,8 l4,-15 l-12,-9 l15,-1 z" fill="#fdd663" stroke="#2b2d42" stroke-width="1.5" filter="url(#rough2)"/>
+<text x="118" y="1040" font-family="'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt','Segoe Print',cursive" font-size="14" font-weight="normal" fill="#777" text-anchor="start">
+<tspan x="118" dy="0">drawn with ♥ for the repo — FastAPI · Docling · Qdrant · Postgres · React · RAGAS</tspan>
+</text>
+</svg>

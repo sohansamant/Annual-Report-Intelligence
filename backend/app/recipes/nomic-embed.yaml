@@ -1,0 +1,29 @@
+name: Nomic Embed Text v1.5
+description: Embedding server for nomic-embed-text-v1.5
+recipe_version: '1'
+
+model: nomic-ai/nomic-embed-text-v1.5
+container: vllm-node
+runtime: vllm
+cluster_only: false
+
+env:
+  HF_HUB_OFFLINE: "0"
+  TRANSFORMERS_OFFLINE: "0"
+
+defaults:
+  port: 8010
+  host: 0.0.0.0
+  gpu_memory_utilization: 0.05
+  max_model_len: 8192
+
+command: |
+  vllm serve nomic-ai/nomic-embed-text-v1.5 \
+    --port {port} \
+    --host {host} \
+    --tokenizer nomic-ai/nomic-embed-text-v1.5 \
+    --runner pooling \
+    --task embed \
+    --trust-remote-code \
+    --gpu-memory-utilization {gpu_memory_utilization} \
+    --max-model-len {max_model_len}

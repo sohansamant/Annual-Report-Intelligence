@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Node
+node_modules/
+dist/
+.vite/
+frontend/.oxlintrc.json
+
+# testing
+coverage
+
+# Local state
+data/reports/*.pdf
+data/qdrant/
+data/artifacts/
+data/*.db
+*.sqlite3
+
+# Env
+.env
+.env.local
+tmp
+
+# Editor / tooling
+.vscode/
+.idea/
+!.vscode/*.example
+!.vscode/extensions.json
+.vs
+*.code-workspace
+
+# vscode local history extension
+.history/
+
+# OS
+.DS_Store
+Thumbs.db
+.tmp
+*.swp
+
+# Evaluation output
+backend/eval-results/
+
+# Claude
+.claude/
+
+# docker-compose volumes
+.volumes
+
+.turbo
+turbo-cache-key.json

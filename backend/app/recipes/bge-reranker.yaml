@@ -1,0 +1,25 @@
+recipe_version: "1"
+name: BGE Reranker Base V2-M3
+description: Cross-encoder reranking server for BAAI/bge-reranker-v2-m3
+
+model: BAAI/bge-reranker-v2-m3
+cluster_only: false
+container: vllm-node
+runtime: vllm
+
+defaults:
+  port: 8011
+  host: 0.0.0.0
+  gpu_memory_utilization: 0.015
+  max_model_len: 8192
+command: |
+  vllm serve BAAI/bge-reranker-v2-m3 \
+    --port {port} \
+    --host {host} \
+    --served-model-name baai/bge-reranker-v2-m3 \
+    --runner pooling \
+    --dtype auto \
+    --gpu-memory-utilization {gpu_memory_utilization} \
+    --max-model-len {max_model_len} \
+    --max-num-seqs 64 \
+    --max-num-batched-tokens 8192

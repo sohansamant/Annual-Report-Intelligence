@@ -1,0 +1,44 @@
+// Why we need this file
+// You need this file because Vite splits your TypeScript configuration into two separate environments to prevent you from using the wrong code in the wrong place.
+
+// In a modern Vite setup, your project actually runs in two entirely different environments: the Browser (where your React app lives) and Node.js (where your build tools and configurations run).
+
+// Here is why they are kept separate:
+
+// 1. Different Built-in APIs
+// tsconfig.app.json (Browser): Includes the "DOM" library. This tells TypeScript that browser APIs like window, document, and localStorage are perfectly legal to use inside your src folder.
+
+// tsconfig.node.json (Node.js): Explicitly omits the "DOM" library and includes "types": ["node"]. This tells TypeScript that your configuration files have access to Node.js APIs like process.env or path.resolve, but not browser APIs.
+
+// If you combined them into one file, TypeScript wouldn't warn you if you accidentally tried to use document.getElementById inside your Vite config, or path.resolve inside your React components!
+
+// 2. Different Module Systems
+// Notice the "module" settings in both files:
+
+// In tsconfig.app.json, it's set to "esnext" with "moduleResolution": "bundler". This tells TypeScript to trust that Vite (your bundler) will figure out how to import your .tsx and .css files.
+
+// In tsconfig.node.json, it's set to "nodenext". This enforces strict Node.js module resolution rules for your build scripts.
+
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
+    "target": "es2023",
+    "lib": ["ES2023"],
+    "types": ["node"],
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "module": "nodenext",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+
+    /* Linting */
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["vite.config.ts"]
+}
